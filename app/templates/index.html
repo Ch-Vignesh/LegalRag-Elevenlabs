@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }}</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <main class="shell">
+        <section class="hero fade-up">
+            <div class="hero-copy">
+                <p class="eyebrow">RAG + Voice + Multilingual Legal Help</p>
+                <h1>{{ app_name }}</h1>
+                <p class="lede">
+                    Upload contracts, notices, or court documents. Ask questions in plain language.
+                    Get grounded answers from your own files through typed chat or an in-browser ElevenLabs voice assistant.
+                </p>
+            </div>
+            <div class="hero-panel">
+                <div class="stat-card">
+                    <span class="stat-label">Core Stack</span>
+                    <strong>FastAPI, SQLite, Pinecone, Gemini, ElevenLabs</strong>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Supported Uploads</span>
+                    <strong>PDF and DOCX</strong>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-label">Voice Mode</span>
+                    <strong>Authenticated browser widget scoped to your uploaded documents</strong>
+                </div>
+            </div>
+        </section>
+
+        <section class="grid">
+            <article class="card fade-up">
+                <div class="card-head">
+                    <h2>Register</h2>
+                    <p>Create an account for document upload, chat, and browser voice sessions.</p>
+                </div>
+                <form id="register-form" class="stack">
+                    <label>
+                        <span>Username</span>
+                        <input type="text" name="username" required minlength="3">
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input type="password" name="password" required minlength="8">
+                    </label>
+                    <button type="submit">Create Account</button>
+                </form>
+            </article>
+
+            <article class="card fade-up">
+                <div class="card-head">
+                    <h2>Login</h2>
+                    <p>JWT auth is used for document upload, listing, and chat.</p>
+                </div>
+                <form id="login-form" class="stack">
+                    <label>
+                        <span>Username</span>
+                        <input type="text" name="username" required>
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input type="password" name="password" required>
+                    </label>
+                    <button type="submit">Sign In</button>
+                </form>
+            </article>
+        </section>
+
+        <section id="workspace" class="workspace fade-up hidden">
+            <header class="workspace-head">
+                <div>
+                    <p class="eyebrow">Authenticated Workspace</p>
+                    <h2 id="welcome-text">Ready</h2>
+                </div>
+                <button id="logout-button" class="ghost-button" type="button">Log Out</button>
+            </header>
+
+            <div class="grid">
+                <article class="card">
+                    <div class="card-head">
+                        <h2>Upload Document</h2>
+                        <p>Ingestion extracts text, chunks it, embeds it, and stores it in Pinecone.</p>
+                    </div>
+                    <form id="upload-form" class="stack">
+                        <label>
+                            <span>Choose File</span>
+                            <input type="file" name="file" accept=".pdf,.docx" required>
+                        </label>
+                        <button type="submit">Upload</button>
+                    </form>
+                    <p id="upload-status" class="status"></p>
+                </article>
+
+                <article class="card">
+                    <div class="card-head">
+                        <h2>Your Documents</h2>
+                        <p>These files are available to both typed chat and the voice assistant.</p>
+                    </div>
+                    <ul id="document-list" class="document-list"></ul>
+                </article>
+            </div>
+
+            <article class="card voice-card">
+                <div class="card-head">
+                    <h2>Voice Assistant</h2>
+                    <p>Start an ElevenLabs session grounded in your uploaded documents. The current document scope also applies to voice.</p>
+                </div>
+                <p id="voice-scope" class="status">Voice scope will appear after you sign in.</p>
+                <p id="voice-status" class="status">Sign in and upload at least one document to enable the voice assistant.</p>
+            </article>
+
+            <section class="voice-widget-panel" aria-label="ElevenLabs voice assistant">
+                <div id="voice-widget-slot" class="voice-widget-slot">
+                    <div class="voice-placeholder">
+                        Sign in and upload at least one document to enable the voice assistant.
+                    </div>
+                </div>
+            </section>
+
+            <article class="card chat-card">
+                <div class="card-head">
+                    <h2>Ask a Question</h2>
+                    <p>Select one document or search across all of your uploaded files. This selection also controls the next voice session.</p>
+                </div>
+                <form id="chat-form" class="stack">
+                    <label>
+                        <span>Document Scope</span>
+                        <select id="document-select" name="document_id">
+                            <option value="">All my documents</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Language Hint</span>
+                        <input type="text" id="language-input" name="language" placeholder="Optional. Example: Tamil or Hindi">
+                    </label>
+                    <label>
+                        <span>Question</span>
+                        <textarea id="query-input" name="query" rows="5" placeholder="Explain the termination clause in simple terms." required></textarea>
+                    </label>
+                    <button type="submit">Run RAG Query</button>
+                </form>
+                <div id="chat-result" class="chat-result hidden">
+                    <h3>Answer</h3>
+                    <p id="answer-output"></p>
+                    <h3>Sources</h3>
+                    <div id="sources-output" class="sources"></div>
+                </div>
+            </article>
+        </section>
+
+        <p id="global-status" class="banner hidden"></p>
+    </main>
+
+    <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+    <script src="/static/app.js" defer></script>
+</body>
+</html>

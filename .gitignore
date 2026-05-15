@@ -1,0 +1,28 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+
+# Environment
+.env
+
+# Database
+legal_rag.db
+
+# Logs
+*.log
+
+# Runtime storage
+storage/audio/*
+storage/uploads/*
+!storage/audio/.gitkeep
+!storage/uploads/.gitkeep
+
+# Editor / OS
+.claude/
+desktop.ini
+.DS_Store
+
